@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pkcs11-hsm-session-validator"
+version = "1.0.0"
+description = "Generation-, tenant-, session- and incarnation-fenced PKCS#11 HSM operation validator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "PKCS#11 HSM Task" }]
+dependencies = []
+
+[project.scripts]
+pkcs11-hsm-validator = "pkcs11_session_validator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pkcs11_session_validator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
